@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing · ADIN MÍDIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0711;--card:#150e20;--line:#2c2040;--tx:#f5f2fa;--mut:#a79bbd;--pr:#8b3dff;--pr2:#b57cff;--ok:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2fc;--card:#fff;--line:#e2d8f2;--tx:#14091f;--mut:#6a5a85;--pr:#7a2be8;--pr2:#6a1fd0}}
+:root[data-theme="light"]{--bg:#f6f2fc;--card:#fff;--line:#e2d8f2;--tx:#14091f;--mut:#6a5a85;--pr:#7a2be8;--pr2:#6a1fd0}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(circle,rgba(139,61,255,.28),transparent 65%);pointer-events:none;z-index:0;animation:glow-drift 18s ease-in-out infinite alternate}
+@keyframes glow-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-5vw,4vh,0) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:20px 18px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;font-size:20px}
+.logo small{display:block;font-weight:500;font-size:10px;letter-spacing:.32em;color:var(--pr2);margin-top:-2px}
+.tag{font-size:12px;color:var(--mut)}
+@media(max-width:380px){header .tag{display:none}}
+.hero{padding:34px 0 22px;animation:rise-in .65s cubic-bezier(.2,.7,.25,1) both}
+@keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 12px;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:0;max-width:56ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0 10px}
+.bar .t{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:6px}
+.trk{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--pr),var(--pr2));transition:width .65s cubic-bezier(.22,1,.36,1)}
+.step{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-top:10px}
+.step.on{display:block;animation:step-enter .5s cubic-bezier(.2,.7,.25,1) both}
+@keyframes step-enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.step h2{margin:0 0 4px;font-size:22px}.step .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.q{margin-bottom:18px}
+label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.h{font-weight:400;color:var(--mut);font-size:12px;display:block}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr);border-color:transparent}
+select option{color:#14091f}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;transition:background-color .22s,border-color .22s,color .22s,transform .22s}
+.chips input:checked+span{background:var(--pr);border-color:var(--pr);color:#fff}
+.chips label:hover span{transform:translateY(-2px)}
+.chips input:focus-visible+span{outline:2px solid var(--pr2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+button{font:inherit;font-weight:600;border-radius:12px;padding:12px 22px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--tx);transition:transform .2s,filter .2s,box-shadow .2s}
+button.p{background:linear-gradient(90deg,var(--pr),var(--pr2));border:0;color:#fff}
+button:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 6px 18px rgba(139,61,255,.2)}
+button:active{transform:translateY(0) scale(.98);box-shadow:none}
+.sum{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px;max-height:340px;overflow:auto;margin:14px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts a{text-decoration:none}
+footer{margin-top:34px;text-align:center;color:var(--mut);font-size:12px}
+footer b{color:var(--pr2)}
+.err{color:#ff6b8a;font-size:12px;display:none;margin-top:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{body::before,.bar,.nav,.acts,header .tag{display:none}.step{display:block!important;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo">
+  <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#b57cff"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#g)"/><path d="M12 29 20 11l8 18M15.5 23h9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div>ADIN<small>MÍDIA</small></div>
+ </div>
+ <span class="tag">Criatividade sem limites.</span>
+</header>
+
+<section class="hero">
+ <h1>A sua marca merece <span>mais.</span><br>Vamos começar?</h1>
+ <p>Este briefing ajuda-nos a perceber o seu negócio, os seus objetivos e o que imagina para o projeto. Leva cerca de 8 minutos. Não há respostas erradas: quanto mais detalhe, melhor o resultado.</p>
+</section>
+
+<div class="bar"><div class="t"><span id="stl">Passo 1 de 7</span><span id="pct">0%</span></div><div class="trk"><div class="fill" id="fill"></div></div></div>
+
+<form id="f" onsubmit="return false" novalidate>
+
+<div class="step on"><h2>1 · Sobre si e a empresa</h2><p class="sub">Quem somos nós a falar contigo?</p>
+ <div class="g2">
+  <div class="q"><label class="l">Nome do responsável *</label><input type="text" name="Nome" required><div class="err">Campo obrigatório</div></div>
+  <div class="q"><label class="l">Empresa / marca *</label><input type="text" name="Empresa" required><div class="err">Campo obrigatório</div></div>
+  <div class="q"><label class="l">Telefone / WhatsApp *</label><input type="tel" name="Telefone" required><div class="err">Campo obrigatório</div></div>
+  <div class="q"><label class="l">Email</label><input type="email" name="Email"></div>
+ </div>
+ <div class="q"><label class="l">Área de atuação<span class="h">Em que setor trabalha?</span></label><input type="text" name="Setor"></div>
+ <div class="q"><label class="l">Redes sociais / website atuais<span class="h">Cole os links ou @</span></label><input type="text" name="Redes atuais"></div>
+ <div class="q"><label class="l">Conte-nos a história da empresa<span class="h">Como começou, há quanto tempo existe, o que a move.</span></label><textarea name="História"></textarea></div>
+</div>
+
+<div class="step"><h2>2 · O projeto</h2><p class="sub">O que precisa de nós?</p>
+ <div class="q"><label class="l">Serviços de interesse</label>
+  <div class="chips" data-n="Serviços">
+   <label><input type="checkbox" value="Design Gráfico"><span>Design Gráfico</span></label>
+   <label><input type="checkbox" value="Branding e Identidade Visual"><span>Branding e Identidade Visual</span></label>
+   <label><input type="checkbox" value="Fotografia e Vídeo"><span>Fotografia e Vídeo</span></label>
+   <label><input type="checkbox" value="Marketing Digital"><span>Marketing Digital</span></label>
+   <label><input type="checkbox" value="Gestão de Redes Sociais"><span>Gestão de Redes Sociais</span></label>
+   <label><input type="checkbox" value="Motion Graphics"><span>Motion Graphics</span></label>
+   <label><input type="checkbox" value="Outro"><span>Outro</span></label>
+  </div></div>
+ <div class="q"><label class="l">Descreva o que pretende *<span class="h">Com as suas palavras: o que quer ver feito?</span></label><textarea name="Descrição do projeto" required></textarea><div class="err">Campo obrigatório</div></div>
+ <div class="q"><label class="l">Que problema quer resolver?<span class="h">Ex.: poucas vendas, marca desconhecida, imagem desatualizada.</span></label><textarea name="Problema a resolver"></textarea></div>
+</div>
+
+<div class="step"><h2>3 · Objetivos</h2><p class="sub">Para onde queremos levar a sua marca?</p>
+ <div class="q"><label class="l">Principais objetivos</label>
+  <div class="chips" data-n="Objetivos">
+   <label><input type="checkbox" value="Aumentar vendas"><span>Aumentar vendas</span></label>
+   <label><input type="checkbox" value="Ganhar notoriedade"><span>Ganhar notoriedade</span></label>
+   <label><input type="checkbox" value="Lançar produto/serviço"><span>Lançar produto/serviço</span></label>
+   <label><input type="checkbox" value="Renovar a imagem"><span>Renovar a imagem</span></label>
+   <label><input type="checkbox" value="Mais seguidores/engajamento"><span>Mais seguidores / engajamento</span></label>
+   <label><input type="checkbox" value="Gerar contactos (leads)"><span>Gerar contactos (leads)</span></label>
+  </div></div>
+ <div class="q"><label class="l">Como vai medir o sucesso?<span class="h">Que resultado o deixaria satisfeito?</span></label><textarea name="Sucesso"></textarea></div>
+ <div class="q"><label class="l">Qual é o seu diferencial?<span class="h">O que o torna diferente da concorrência?</span></label><textarea name="Diferencial"></textarea></div>
+</div>
+
+<div class="step"><h2>4 · Público-alvo</h2><p class="sub">Com quem queremos falar?</p>
+ <div class="g2">
+  <div class="q"><label class="l">Faixa etária</label><select name="Faixa etária"><option value="">Selecionar</option><option>Menos de 18</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45+</option><option>Vários</option></select></div>
+  <div class="q"><label class="l">Localização</label><input type="text" name="Localização do público" placeholder="Ex.: Luanda"></div>
+ </div>
+ <div class="q"><label class="l">Descreva o cliente ideal<span class="h">Interesses, hábitos, o que valorizam.</span></label><textarea name="Cliente ideal"></textarea></div>
+ <div class="q"><label class="l">Onde está este público?</label>
+  <div class="chips" data-n="Canais do público">
+   <label><input type="checkbox" value="Instagram"><span>Instagram</span></label>
+   <label><input type="checkbox" value="Facebook"><span>Facebook</span></label>
+   <label><input type="checkbox" value="TikTok"><span>TikTok</span></label>
+   <label><input type="checkbox" value="WhatsApp"><span>WhatsApp</span></label>
+   <label><input type="checkbox" value="LinkedIn"><span>LinkedIn</span></label>
+   <label><input type="checkbox" value="YouTube"><span>YouTube</span></label>
+  </div></div>
+</div>
+
+<div class="step"><h2>5 · Identidade e estilo</h2><p class="sub">Como quer que a marca seja vista?</p>
+ <div class="q"><label class="l">Já tem logotipo e manual de marca?</label><select name="Logotipo existente"><option value="">Selecionar</option><option>Sim, tenho ambos</option><option>Tenho só o logotipo</option><option>Não tenho, preciso criar</option><option>Tenho, mas quero renovar</option></select></div>
+ <div class="q"><label class="l">Cores preferidas (e as que quer evitar)</label><input type="text" name="Cores"></div>
+ <div class="q"><label class="l">Estilo desejado</label>
+  <div class="chips" data-n="Estilo">
+   <label><input type="checkbox" value="Moderno"><span>Moderno</span></label>
+   <label><input type="checkbox" value="Minimalista"><span>Minimalista</span></label>
+   <label><input type="checkbox" value="Luxo/Premium"><span>Luxo / Premium</span></label>
+   <label><input type="checkbox" value="Jovem/Ousado"><span>Jovem / Ousado</span></label>
+   <label><input type="checkbox" value="Corporativo"><span>Corporativo</span></label>
+   <label><input type="checkbox" value="Futurista"><span>Futurista</span></label>
+   <label><input type="checkbox" value="Clássico"><span>Clássico</span></label>
+  </div></div>
+ <div class="q"><label class="l">Tom de comunicação</label>
+  <div class="chips" data-n="Tom">
+   <label><input type="checkbox" value="Profissional"><span>Profissional</span></label>
+   <label><input type="checkbox" value="Descontraído"><span>Descontraído</span></label>
+   <label><input type="checkbox" value="Inspirador"><span>Inspirador</span></label>
+   <label><input type="checkbox" value="Direto"><span>Direto</span></label>
+   <label><input type="checkbox" value="Divertido"><span>Divertido</span></label>
+  </div></div>
+</div>
+
+<div class="step"><h2>6 · Referências e concorrência</h2><p class="sub">O que o inspira?</p>
+ <div class="q"><label class="l">Marcas ou campanhas que admira<span class="h">Links ou nomes, e o que gosta nelas.</span></label><textarea name="Referências"></textarea></div>
+ <div class="q"><label class="l">Principais concorrentes<span class="h">Nomes ou @ das redes sociais.</span></label><textarea name="Concorrentes"></textarea></div>
+ <div class="q"><label class="l">O que NÃO quer ver no projeto?</label><textarea name="Evitar"></textarea></div>
+</div>
+
+<div class="step"><h2>7 · Prazo, orçamento e extras</h2><p class="sub">Último passo.</p>
+ <div class="g2">
+  <div class="q"><label class="l">Prazo de entrega desejado</label><input type="date" name="Prazo"></div>
+  <div class="q"><label class="l">Orçamento previsto</label><select name="Orçamento"><option value="">Selecionar</option><option>A definir</option><option>Até 100.000 Kz</option><option>100.000 – 300.000 Kz</option><option>300.000 – 700.000 Kz</option><option>Acima de 700.000 Kz</option></select></div>
+ </div>
+ <div class="q"><label class="l">Já tem materiais para usarmos?<span class="h">Fotos, vídeos, textos, logotipo…</span></label><textarea name="Materiais"></textarea></div>
+ <div class="q"><label class="l">Alguma informação importante que não perguntámos?</label><textarea name="Observações"></textarea></div>
+</div>
+
+<div class="step" id="done"><h2>Revisão e envio</h2><p class="sub">Confirme o resumo e envie-nos por WhatsApp ou email. Também pode copiar ou guardar em PDF.</p>
+ <div class="sum" id="sum"></div>
+ <div class="acts">
+  <a id="wa" target="_blank" rel="noopener"><button type="button" class="p">Enviar por WhatsApp</button></a>
+  <a id="ml"><button type="button">Enviar por email</button></a>
+  <button type="button" id="cp">Copiar resumo</button>
+  <button type="button" onclick="window.print()">Guardar em PDF</button>
+ </div>
+</div>
+
+<div class="nav"><button type="button" id="bk">← Voltar</button><button type="button" class="p" id="nx">Continuar →</button></div>
+</form>
+
+<footer><b>ADIN MÍDIA</b> · Criatividade sem limites.<br>+244 939 621 552</footer>
+</div>
+
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.step')),i=0,N=S.length-1,f=document.getElementById('f'),KEY='adin-briefing';
+function data(){var o={};[].forEach.call(f.querySelectorAll('input[name],select[name],textarea[name]'),function(e){if(e.value)o[e.name]=e.value});
+ [].forEach.call(f.querySelectorAll('.chips'),function(c){var v=[].map.call(c.querySelectorAll('input:checked'),function(x){return x.value});if(v.length)o[c.dataset.n]=v.join(', ')});return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data()))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'{}');[].forEach.call(f.querySelectorAll('[name]'),function(e){if(d[e.name])e.value=d[e.name]});
+ [].forEach.call(f.querySelectorAll('.chips'),function(c){var v=(d[c.dataset.n]||'').split(', ');[].forEach.call(c.querySelectorAll('input'),function(x){x.checked=v.indexOf(x.value)>-1})})}catch(e){}}
+function show(n){i=n;S.forEach(function(s,k){s.classList.toggle('on',k===n)});
+ document.getElementById('fill').style.width=Math.round(n/N*100)+'%';document.getElementById('pct').textContent=Math.round(n/N*100)+'%';
+ document.getElementById('stl').textContent=n<N?'Passo '+(n+1)+' de '+N:'Revisão final';
+ document.getElementById('bk').style.visibility=n?'visible':'hidden';document.getElementById('nx').style.display=n<N?'':'none';
+ if(n===N)build();window.scrollTo({top:document.querySelector('.bar').offsetTop-10,behavior:'smooth'})}
+function ok(){var good=true;[].forEach.call(S[i].querySelectorAll('[required]'),function(e){var bad=!e.value.trim();e.nextElementSibling.style.display=bad?'block':'none';if(bad)good=false});return good}
+function build(){var d=data(),t='BRIEFING · ADIN MÍDIA\n\n';Object.keys(d).forEach(function(k){t+=k+': '+d[k]+'\n'});
+ document.getElementById('sum').textContent=t;var enc=encodeURIComponent(t);
+ document.getElementById('wa').href='https://wa.me/244939621552?text='+enc;
+ document.getElementById('ml').href='mailto:adinmidia26@gmail.com?subject='+encodeURIComponent('Briefing – '+(d['Empresa']||'Novo cliente'))+'&body='+enc;window._t=t}
+document.getElementById('nx').onclick=function(){if(ok()){save();show(i+1)}};
+document.getElementById('bk').onclick=function(){show(i-1)};
+document.getElementById('cp').onclick=function(){var b=this;try{navigator.clipboard.writeText(window._t).then(function(){b.textContent='Copiado ✓'})}catch(e){var r=document.createRange();r.selectNodeContents(document.getElementById('sum'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado: copie'}};
+f.addEventListener('input',save);f.addEventListener('change',save);
+load();show(0);
+})();
+</script>
+</body>
+</html>
